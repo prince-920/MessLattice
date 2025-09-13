@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattice Mess - Home</title>
+        <link rel="icon" type="image/x-icon" href="shape.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2a9d8f;
+            --primary-dark: #1d7874;
+            --secondary: #e9c46a;
+            --accent: #e76f51;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --danger: #e76f51;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark), #1a1a2e);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .address {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-description {
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        .card-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .card-actions {
+            margin-top: auto;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Announcements */
+        .announcements {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .announcement-list {
+            list-style: none;
+        }
+        
+        .announcement-item {
+            padding: 15px;
+            border-left: 3px solid var(--primary);
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .announcement-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .announcement-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .announcement-content {
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        /* Special highlights */
+        .highlight {
+            position: relative;
+        }
+        
+        .highlight::after {
+            content: "New";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Lattice Mess</h1>
+            </div>
+            <p class="tagline">NIT Srinagar's Premier Dining Experience</p>
+            <p class="address">Hazratbal, Srinagar Jammu and Kashmir, 190006, India</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="menu-grid">
+            <!-- Mess Menu Card -->
+            <div class="menu-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h2 class="card-title">Mess Menu</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">View weekly meal plans, special dishes, and nutritional information for all meals served at our mess.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">21</div>
+                            <div class="stat-label">Meals Weekly</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Special Dishes</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="menu.html" class="btn">View Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Card -->
+            <div class="menu-card highlight">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h2 class="card-title">Feedback</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Share your dining experience, suggest improvements, or report issues. Your feedback helps us serve you better.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">94%</div>
+                            <div class="stat-label">Satisfaction</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">128</div>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="feedback.html" class="btn">Provide Feedback</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polls Card -->
+            <div class="menu-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h2 class="card-title">Polls</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Participate in polls to decide menu items, special events, and improvements to our mess facilities.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Active Polls</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">312</div>
+                            <div class="stat-label">Total Votes</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="polls.html" class="btn">View Polls</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mess Authorities Card -->
+            <div class="menu-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h2 class="card-title">Mess Authorities</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Contact information for mess management, committee members, and administrative staff for official inquiries.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Committee Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Support</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="butler.html" class="btn">Contact Info</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mess Representative Card -->
+            <div class="menu-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="card-title">Mess Representative (MR)</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Meet your student representatives who bridge the gap between students and mess management for concerns and suggestions.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Representatives</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Issues Resolved</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="representatives.html" class="btn">Meet MRs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mess Gallery Card -->
+            <div class="menu-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h2 class="card-title">Mess Gallery</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Browse photos of our facilities, food presentations, and special events held at the mess premises.</p>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Photos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Events</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="gallery.html" class="btn">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcements Section -->
+        <div class="announcements">
+            <h2 class="section-title">Latest Announcements</h2>
+            <ul class="announcement-list">
+                <li class="announcement-item">
+                    <h3 class="announcement-title">Special Dinner This Friday</h3>
+                    <p class="announcement-date">Posted on: September 12, 2025</p>
+                    <p class="announcement-content">Join us for a special Kashmiri cuisine night this Friday with traditional Wazwan dishes.</p>
+                </li>
+                <li class="announcement-item">
+                    <h3 class="announcement-title">Mess Committee Meeting</h3>
+                    <p class="announcement-date">Posted on: September 10, 2025</p>
+                    <p class="announcement-content">The monthly mess committee meeting will be held on September 15th. Students are welcome to bring suggestions.</p>
+                </li>
+                <li class="announcement-item">
+                    <h3 class="announcement-title">Feedback Results Implementation</h3>
+                    <p class="announcement-date">Posted on: September 5, 2025</p>
+                    <p class="announcement-content">Based on your feedback, we're introducing new breakfast options starting next week.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lattice Mess</h3>
+                    <p>National Institute of Technology, Srinagar</p>
+                    <p>Providing quality meals since 1995</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Hazrathal, Srinagar, J&K - 190006</li>
+                        <li><i class="fas fa-phone"></i> +91 194 249 0023</li>
+                        <li><i class="fas fa-envelope"></i> lattice-mess@nitsri.ac.in</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Operating Hours</h3>
+                    <p>Breakfast: 7:30 AM - 9:30 AM</p>
+                    <p>Lunch: 12:00 PM - 2:30 PM</p>
+                    <p>Dinner: 7:00 PM - 9:30 PM</p>
+                </div>
+            </div>
+            <p>Lattice Mess-a unit of <strong>Lattice inc</strong></p>
+            <p class="copyright">© 2025 Lattice Mess, NIT Srinagar. All rights reserved.</p>
+
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for page elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuCards = document.querySelectorAll('.menu-card');
+            
+            // Animate cards on page load
+            menuCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Highlight new announcements
+            const announcements = document.querySelectorAll('.announcement-item');
+            announcements[0].classList.add('highlight');
+            
+            // Update stats (simulated)
+            setInterval(() => {
+                const satisfactionStat = document.querySelector('.menu-card:nth-child(2) .stat-value');
+                if (satisfactionStat.textContent === '94%') {
+                    satisfactionStat.textContent = '95%';
+                } else {
+                    satisfactionStat.textContent = '94%';
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

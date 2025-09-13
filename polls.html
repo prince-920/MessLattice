@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lattice – Polls </title>
+          <link rel="icon" type="image/x-icon" href="shape.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #2a9d8f;
+      --primary-dark: #1d7874;
+      --secondary: #e9c46a;
+      --accent: #e76f51;
+      --light: #f8f9fa;
+      --dark: #2c3e50;
+      --gray: #6c757d;
+      --success: #2a9d8f;
+      --warning: #e9c46a;
+      --danger: #e76f51;
+    }
+    
+    body {
+      background-color: #f5f7f9;
+      color: #333;
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Navigation */
+    nav {
+      background: linear-gradient(135deg, var(--dark), #1a1a2e);
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    
+    .nav-logo i {
+      margin-right: 10px;
+      color: var(--secondary);
+    }
+    
+    .nav-links {
+      display: flex;
+    }
+    
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      margin-left: 5px;
+    }
+    
+    .nav-links a:hover, .nav-links a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-links a.active {
+      color: var(--secondary);
+    }
+    
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin: 30px 0;
+      color: var(--dark);
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .page-header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+    
+    /* Polls Container */
+    .polls-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    
+    /* Poll Card */
+    .poll-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    
+    .poll-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .poll-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 20px;
+      position: relative;
+    }
+    
+    .poll-title {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    
+    .poll-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .poll-status {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    
+    .status-active {
+      background-color: var(--success);
+    }
+    
+    .status-upcoming {
+      background-color: var(--warning);
+      color: #333;
+    }
+    
+    .status-closed {
+      background-color: var(--gray);
+    }
+    
+    .poll-body {
+      padding: 20px;
+    }
+    
+    .poll-description {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    
+    .poll-options {
+      margin-bottom: 20px;
+    }
+    
+    .poll-option {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      background: #f8f9fa;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .poll-option:hover {
+      background: #e9ecef;
+    }
+    
+    .poll-option input {
+      margin-right: 10px;
+    }
+    
+    .poll-option.selected {
+      background-color: rgba(42, 157, 143, 0.1);
+      border: 1px solid var(--primary);
+    }
+    
+    .poll-results {
+      display: none;
+    }
+    
+    .result-item {
+      margin-bottom: 15px;
+    }
+    
+    .result-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .result-bar {
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .result-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      border-radius: 4px;
+      transition: width 0.5s ease-in-out;
+    }
+    
+    .poll-footer {
+      padding: 15px 20px;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .poll-stats {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn i {
+      margin-right: 5px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-secondary {
+      background-color: #f8f9fa;
+      color: var(--dark);
+      border: 1px solid #ddd;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #e9ecef;
+    }
+    
+    .btn-disabled {
+      background-color: #e9ecef;
+      color: var(--gray);
+      cursor: not-allowed;
+    }
+    
+    /* Create Poll Button */
+    .create-poll-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 90;
+      transition: all 0.3s;
+    }
+    
+    .create-poll-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+    
+    .create-poll-btn i {
+      font-size: 1.5rem;
+    }
+    
+    /* Poll Categories */
+    .poll-categories {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    
+    .category-btn {
+      padding: 8px 16px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+    
+    .category-btn.active, .category-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+      grid-column: 1 / -1;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #dee2e6;
+    }
+    
+    .empty-state p {
+      margin-bottom: 20px;
+    }
+    
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      background: var(--dark);
+      color: white;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .toast.success {
+      background: var(--success);
+    }
+    
+    .toast.error {
+      background: var(--danger);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      nav .container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .polls-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .poll-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      
+      .create-poll-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <div class="nav-logo">
+        <i class="fas fa-utensils"></i>
+        <span>Lattice Mess</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Menu</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="polls.html" class="active">Polls</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Participate in Polls <i class="fas fa-chart-bar" style="color: #2a9d8f;"></i></h1>
+      <p>Your vote helps us make decisions that improve the mess experience</p>
+    </div>
+
+    <div class="poll-categories">
+      <button class="category-btn active" data-category="all">All Polls</button>
+      <button class="category-btn" data-category="active">Active</button>
+      <button class="category-btn" data-category="upcoming">Upcoming</button>
+      <button class="category-btn" data-category="closed">Closed</button>
+      <button class="category-btn" data-category="food">Food Items</button>
+      <button class="category-btn" data-category="menu">Menu Planning</button>
+    </div>
+
+    <div class="polls-container" id="polls">
+      <!-- Poll 1 -->
+      <div class="poll-card" data-category="active food" data-id="1">
+        <div class="poll-header">
+          <h3 class="poll-title">Sunday Evening Snacks</h3>
+          <div class="poll-meta">
+            <span>Ends in: 2 days</span>
+            <span>Votes: 84</span>
+          </div>
+          <span class="poll-status status-active">Active</span>
+        </div>
+        <div class="poll-body">
+          <p class="poll-description">What would you prefer for Sunday evening snacks?</p>
+          <div class="poll-options">
+            <label class="poll-option">
+              <input type="radio" name="poll1" value="tea_samosa">
+              <span>Tea + Samosa</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll1" value="paperboat">
+              <span>Paperboat + Pakora</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll1" value="lassi_bread">
+              <span>Lassi + Bread Pakora</span>
+            </label>
+          </div>
+          <div class="poll-results">
+            <div class="result-item">
+              <div class="result-label">
+                <span>Tea + Samosa</span>
+                <span>45%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 45%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Paperboat + Pakora</span>
+                <span>35%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 35%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Lassi + Bread Pakora</span>
+                <span>20%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 20%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <div class="poll-stats">84 votes • 2 days left</div>
+          <button class="btn btn-primary vote-btn">Vote Now</button>
+        </div>
+      </div>
+
+      <!-- Poll 2 -->
+      <div class="poll-card" data-category="upcoming menu" data-id="2">
+        <div class="poll-header">
+          <h3 class="poll-title">Breakfast Options for Next Week</h3>
+          <div class="poll-meta">
+            <span>Starts: Tomorrow</span>
+            <span>Previous Votes: 120</span>
+          </div>
+          <span class="poll-status status-upcoming">Upcoming</span>
+        </div>
+        <div class="poll-body">
+          <p class="poll-description">Which breakfast option would you like to see next week?</p>
+          <div class="poll-options">
+            <label class="poll-option">
+              <input type="radio" name="poll2" value="poha" disabled>
+              <span>Poha with Lemon</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll2" value="upma" disabled>
+              <span>Upma with Chutney</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll2" value="paratha" disabled>
+              <span>Aloo Paratha with Curd</span>
+            </label>
+          </div>
+          <div class="poll-results">
+            <div class="result-item">
+              <div class="result-label">
+                <span>Poha with Lemon</span>
+                <span>40%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 40%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Upma with Chutney</span>
+                <span>30%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 30%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Aloo Paratha with Curd</span>
+                <span>30%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 30%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <div class="poll-stats">Starts tomorrow</div>
+          <button class="btn btn-disabled" disabled>Not Started</button>
+        </div>
+      </div>
+
+      <!-- Poll 3 -->
+      <div class="poll-card" data-category="closed food" data-id="3">
+        <div class="poll-header">
+          <h3 class="poll-title">Special Dinner Item</h3>
+          <div class="poll-meta">
+            <span>Closed: 3 days ago</span>
+            <span>Votes: 156</span>
+          </div>
+          <span class="poll-status status-closed">Closed</span>
+        </div>
+        <div class="poll-body">
+          <p class="poll-description">Which special item would you like in Friday dinner?</p>
+          <div class="poll-options">
+            <label class="poll-option">
+              <input type="radio" name="poll3" value="biryani" disabled>
+              <span>Chicken Biryani</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll3" value="paneer" disabled>
+              <span>Paneer Butter Masala</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll3" value="fish" disabled>
+              <span>Fish Curry</span>
+            </label>
+          </div>
+          <div class="poll-results">
+            <div class="result-item">
+              <div class="result-label">
+                <span>Chicken Biryani</span>
+                <span>55%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 55%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Paneer Butter Masala</span>
+                <span>30%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 30%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Fish Curry</span>
+                <span>15%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 15%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <div class="poll-stats">156 votes • Closed</div>
+          <button class="btn btn-secondary view-results-btn">View Results</button>
+        </div>
+      </div>
+
+      <!-- Poll 4 -->
+      <div class="poll-card" data-category="active menu" data-id="4">
+        <div class="poll-header">
+          <h3 class="poll-title">Dessert Preference</h3>
+          <div class="poll-meta">
+            <span>Ends in: 5 days</span>
+            <span>Votes: 67</span>
+          </div>
+          <span class="poll-status status-active">Active</span>
+        </div>
+        <div class="poll-body">
+          <p class="poll-description">Which dessert would you like to have after lunch?</p>
+          <div class="poll-options">
+            <label class="poll-option">
+              <input type="radio" name="poll4" value="icecream">
+              <span>Ice Cream</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll4" value="gulabjamun">
+              <span>Gulab Jamun</span>
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="poll4" value="kheer">
+              <span>Kheer</span>
+            </label>
+          </div>
+          <div class="poll-results">
+            <div class="result-item">
+              <div class="result-label">
+                <span>Ice Cream</span>
+                <span>50%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 50%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Gulab Jamun</span>
+                <span>30%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 30%"></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">
+                <span>Kheer</span>
+                <span>20%</span>
+              </div>
+              <div class="result-bar">
+                <div class="result-fill" style="width: 20%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <div class="poll-stats">67 votes • 5 days left</div>
+          <button class="btn btn-primary vote-btn">Vote Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="create-poll-btn" title="Create New Poll">
+      <i class="fas fa-plus"></i>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize poll functionality
+      initPolls();
+      
+      // Category filtering
+      const categoryButtons = document.querySelectorAll('.category-btn');
+      const pollCards = document.querySelectorAll('.poll-card');
+      
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const category = this.dataset.category;
+          
+          // Update active button
+          categoryButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filter polls
+          pollCards.forEach(card => {
+            if (category === 'all' || card.dataset.category.includes(category)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // Vote button functionality
+      const voteButtons = document.querySelectorAll('.vote-btn');
+      
+      voteButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const pollCard = this.closest('.poll-card');
+          const pollId = pollCard.dataset.id;
+          const selectedOption = pollCard.querySelector('input[type="radio"]:checked');
+          
+          if (!selectedOption) {
+            showToast('Please select an option first', 'error');
+            return;
+          }
+          
+          // Simulate voting
+          const optionValue = selectedOption.value;
+          showToast(`Voted for ${optionValue.replace('_', ' ')}`, 'success');
+          
+          // Disable voting and show results
+          const options = pollCard.querySelectorAll('input[type="radio"]');
+          options.forEach(opt => opt.disabled = true);
+          
+          const pollOptions = pollCard.querySelectorAll('.poll-option');
+          pollOptions.forEach(opt => opt.classList.remove('selected'));
+          selectedOption.closest('.poll-option').classList.add('selected');
+          
+          pollCard.querySelector('.poll-options').style.display = 'none';
+          pollCard.querySelector('.poll-results').style.display = 'block';
+          
+          this.textContent = 'Voted';
+          this.classList.remove('btn-primary');
+          this.classList.add('btn-disabled');
+          this.disabled = true;
+          
+          // Update vote count
+          const voteCountElem = pollCard.querySelector('.poll-meta span:last-child');
+          const currentVotes = parseInt(voteCountElem.textContent.replace('Votes: ', ''));
+          voteCountElem.textContent = `Votes: ${currentVotes + 1}`;
+          
+          const pollStats = pollCard.querySelector('.poll-stats');
+          pollStats.textContent = `${currentVotes + 1} votes • Voted`;
+        });
+      });
+      
+      // View results button functionality
+      const viewResultsButtons = document.querySelectorAll('.view-results-btn');
+      
+      viewResultsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const pollCard = this.closest('.poll-card');
+          pollCard.querySelector('.poll-options').style.display = 'none';
+          pollCard.querySelector('.poll-results').style.display = 'block';
+          this.textContent = 'Results';
+        });
+      });
+      
+      // Option selection
+      const pollOptions = document.querySelectorAll('.poll-option');
+      
+      pollOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio && !radio.disabled) {
+            radio.checked = true;
+            
+            // Remove selected class from all options
+            const allOptions = this.closest('.poll-options').querySelectorAll('.poll-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to current option
+            this.classList.add('selected');
+          }
+        });
+      });
+      
+      // Create poll button
+      const createPollBtn = document.querySelector('.create-poll-btn');
+      
+      createPollBtn.addEventListener('click', function() {
+        showToast('Only administrators can create polls', 'error');
+      });
+      
+      // Toast notification function
+      function showToast(message, type = 'success') {
+        // Remove existing toasts
+        const existingToasts = document.querySelectorAll('.toast');
+        existingToasts.forEach(toast => toast.remove());
+        
+        // Create new toast
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+          <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+          ${message}
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Show toast
+        setTimeout(() => {
+          toast.classList.add('show');
+        }, 100);
+        
+        // Hide toast after 3 seconds
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => {
+            toast.remove();
+          }, 300);
+        }, 3000);
+      }
+    });
+    
+    function initPolls() {
+      console.log('Polls system initialized');
+      // Additional initialization logic can be added here
+    }
+  </script>
+</body>
+</html>
